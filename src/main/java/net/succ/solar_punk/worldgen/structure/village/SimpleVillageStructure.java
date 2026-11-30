@@ -65,6 +65,7 @@ public class SimpleVillageStructure extends Structure {
     private static final int STREET_STEP = 2;   // a street climbs at most this much per sample
     private static final int SAMPLE_EVERY = 3;  // street cells between terrain samples
     private static final int STREET_PER_HOUSE = 10; // street cells grown per wanted house
+    private static final int LAYOUT_ATTEMPTS = 6; // layouts tried per village, keeping the one with most houses
 
     private final ResourceLocation houses;
     private final Optional<ResourceLocation> center;
@@ -97,8 +98,20 @@ public class SimpleVillageStructure extends Structure {
         if (terrain.water(x, z)) return Optional.empty();
         int y = terrain.ground(x, z);
         return Optional.of(new GenerationStub(new BlockPos(x, y, z), builder -> {
-            List<StructurePiece> pieces = new Layout(context, terrain, x, y, z).build();
-            pieces.forEach(builder::addPiece);
+            // On rough ground a layout's streets stop short and most house spots fail, so try a
+            // few layouts, keep the one with the most houses, and leave the spot empty when even
+            // that one has fewer than house_count's minimum (no three-house villages)
+            List<StructurePiece> best = List.of();
+            int bestHouses = 0;
+            for (int attempt = 0; attempt < LAYOUT_ATTEMPTS && bestHouses < houseCount.getMaxValue(); attempt++) {
+                Layout layout = new Layout(context, terrain, x, y, z);
+                List<StructurePiece> pieces = layout.build();
+                if (layout.housesPlaced > bestHouses) {
+                    best = pieces;
+                    bestHouses = layout.housesPlaced;
+                }
+            }
+            if (bestHouses >= houseCount.getMinValue()) best.forEach(builder::addPiece);
         }));
     }
 
@@ -154,6 +167,8 @@ public class SimpleVillageStructure extends Structure {
         private final List<StructurePiece> pieces = new ArrayList<>();
         private final List<BoundingBox> occupied = new ArrayList<>();
         private final List<Segment> segments = new ArrayList<>();
+        /** Houses placed by {@link #build()}, the centre piece not counted. */
+        int housesPlaced;
 
         Layout(GenerationContext context, Terrain terrain, int x, int y, int z) {
             this.context = context;
@@ -174,8 +189,8 @@ public class SimpleVillageStructure extends Structure {
             if (hub == null) return List.of();
             int target = houseCount.sample(random);
             growStreets(hub, target);
-            int placed = placeHouses(houseTemplates, target);
-            return placed > 0 ? pieces : List.of();
+            housesPlaced = placeHouses(houseTemplates, target);
+            return housesPlaced > 0 ? pieces : List.of();
         }
 
         /**

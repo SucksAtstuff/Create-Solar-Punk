@@ -40,6 +40,9 @@ public class GeyserFeature extends Feature<NoneFeatureConfiguration> {
     // and how many blocks down it looks
     private static final int NETHER_FLOOR_SEARCH_UP = 16;
     private static final int NETHER_FLOOR_SEARCH = 64;
+    // How far the ground around an Overworld vent may sit above or below its centre column,
+    // so a vent never lands on top of a spike or spire (ice spikes, badlands hoodoos, peaks)
+    private static final int MAX_GROUND_DIFFERENCE = 3;
 
     /** A frame template built over a vent: its vent column (x, z) and the vent's layer. */
     private record Frame(ResourceLocation id, BlockPos center, int ventY) {
@@ -94,6 +97,7 @@ public class GeyserFeature extends Feature<NoneFeatureConfiguration> {
                 ? findNetherFloor(level, origin, r)
                 : level.getHeightmapPos(Heightmap.Types.WORLD_SURFACE_WG, origin).below();
         if (surface == null) return false;
+        if (!nether && !groundIsLevel(level, surface, r)) return false;
         List<Block> palette = nether ? NETHER_PALETTE : PALETTE;
 
         // Never generate on or in water (or any other fluid). WORLD_SURFACE_WG counts water
@@ -141,6 +145,26 @@ public class GeyserFeature extends Feature<NoneFeatureConfiguration> {
         if (!nether && random.nextInt(100) < Config.rustedGeyserCapChance)
             level.setBlock(surface.above(r + 1), ModBlocks.RUSTED_GEYSER_CAP.get().defaultBlockState()
                     .setValue(RustedGeyserCapBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(random)), 3);
+        return true;
+    }
+
+    /**
+     * True if the surface around the vent, sampled on the dome's edge and halfway out in eight
+     * directions, is within {@link #MAX_GROUND_DIFFERENCE} of the centre. A thin spike or spire
+     * has its top as the centre's surface and much lower ground around it, so it fails.
+     */
+    private static boolean groundIsLevel(WorldGenLevel level, BlockPos surface, int r) {
+        int half = Math.max(1, r / 2);
+        for (int dist : new int[]{half, r}) {
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    if (dx == 0 && dz == 0) continue;
+                    int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG,
+                            surface.getX() + dx * dist, surface.getZ() + dz * dist) - 1;
+                    if (Math.abs(y - surface.getY()) > MAX_GROUND_DIFFERENCE) return false;
+                }
+            }
+        }
         return true;
     }
 

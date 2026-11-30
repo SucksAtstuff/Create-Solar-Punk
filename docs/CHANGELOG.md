@@ -26,7 +26,7 @@
 
 ### Exploring
 
-- **Abandoned Villages** - the overgrown remains of a solarpunk settlement that didn't make it, found in plains, meadows and savannas. Dirt and rammed earth streets wind out from a ruined solar tower, past ruined greenhouses, sheds, a bioreactor, a turbine, a waterwheel and a glass dome.
+- **Abandoned Villages** - the overgrown remains of a solarpunk settlement that didn't make it, found in plains, meadows and savannas. Dirt and rammed earth streets wind out from a ruined solar tower or water tower, past ruined greenhouses, sheds, fields, a bioreactor, a turbine, a waterwheel and a glass dome.
 - **Dirt Huts** - small mossy huts in plains, forests, meadows and taigas, with a barrel of supplies for getting started.
 - Some Geyser Vents now generate with an old wooden frame built over them instead of the usual stone dome.
 - **Ruined Solar Heater** and **Ruined Solar Mirror** - broken, weathered copies of the real thing, for building ruins. Right-click one with Glass Panes (3 for the Heater, 1 for the Mirror) to fix its cracked glass and get a working one back.
@@ -56,6 +56,10 @@
 - Biomass and Biomass Pellets can be put in a Biomass Gasifier by hand.
 - The Solar Plant Bed only takes plants that fit on it: no more melon and pumpkin stems, Hemp, Pitcher Pods or tall flowers.
 - Removed the config options for Fermentation Vat batches, Solar Heater evaporation, Biomass Gasifier burn times, Biofuel Engine fuel use and Heat Battery heat per mB. They're now set by recipes and data maps, with the same defaults, so changed values in an old config are ignored.
+
+## Fixes
+- Geyser Vents no longer generate on top of spikes, spires and peaks, only on fairly level ground.
+- Heat Batteries now heat a Basin too, not just a boiler: a charged one counts as heated or superheated for mixing and compacting, like a Blaze Burner.
 
 # 2.2.1-1.21.1
 

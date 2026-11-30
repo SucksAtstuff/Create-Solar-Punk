@@ -26,22 +26,24 @@ REPO = "SucksAtstuff/Create-Solar-Punk"
 SITE_NAME = "Create: Solarpunk"
 
 # Screenshot for each sidebar section's card on the landing page, and for the hero.
-HERO_IMAGE = "nuclear_fusion_reactor.png"
+HERO_IMAGE = "fusion_reactor.png"
 SECTION_IMAGES = {
     "Solar Panels": "solar_glass_and_shingles.png",
-    "Electricity": "wires_and_connectors.png",
+    "Electricity": "wires.png",
     "Solar Heat": "max_solar_power_tower.png",
     "Steam": "mixed_turbine_blades.png",
     "Biofuel": "sprinkler_fertiziler.png",
     "Geothermal": "geyser.png",
     "Endgame": "nuclear_fusion_core.png",
     "Global Warming": "ash_deco_blocks.png",
+    "Exploring": "abandoned_village.png",
     "Building": "rammed_earth_and_chiseled.png",
 }
 # Card text for sections Home doesn't describe with a "**Name** - text" line.
 SECTION_BLURBS = {
     "Endgame": "Mine Lithium and Beryllium, then build a Fusion Reactor and a Particle Accelerator for huge amounts of Steam.",
     "Building": "Salt, Ash, Rammed Earth, Hempcrete, Charred Timber, Trellises, Filigree Railings and more.",
+    "Exploring": "Abandoned Villages, solarpunk houses in vanilla villages, Dirt Huts and Geyser Vents.",
     "Global Warming": "An optional pollution system that's off by default. Fuel-burning machines slowly kill the land around them.",
     "More": "Advancements, Display Links and the optional mods Solarpunk works with.",
 }

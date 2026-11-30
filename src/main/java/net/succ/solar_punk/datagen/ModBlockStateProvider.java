@@ -508,12 +508,11 @@ public class ModBlockStateProvider extends AddonBlockStateProvider {
         ModelFile lit         = new UncheckedModelFile(modLoc("block/" + path + "_lit"));
         ModelFile superheated = new UncheckedModelFile(modLoc("block/" + path + "_superheated"));
 
-        getVariantBuilder(block.get()).forAllStates(state -> {
-            int heat = state.getValue(HeatBatteryBlock.HEAT);
-            return ConfiguredModel.builder()
-                    .modelFile(heat == 2 ? superheated : heat == 1 ? lit : off)
-                    .build();
-        });
+        // Keyed on HEAT only: HEAT_LEVEL always follows it, so every heat_level shares the model
+        getVariantBuilder(block.get())
+                .partialState().with(HeatBatteryBlock.HEAT, 0).modelForState().modelFile(off).addModel()
+                .partialState().with(HeatBatteryBlock.HEAT, 1).modelForState().modelFile(lit).addModel()
+                .partialState().with(HeatBatteryBlock.HEAT, 2).modelForState().modelFile(superheated).addModel();
         simpleBlockItem(block.get(), off);
     }
 

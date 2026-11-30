@@ -8,8 +8,9 @@ with the strongest / most on-theme ideas near the top of each section.
 
 ## After that: 2.4, a new generator
 
-Tidal power or the ion wind turbine (FE, boosted by rain and storms, covering solar's weak
-spots). See Biggest gaps.
+The ion wind turbine: FE from wind, boosted by rain and storms, covering solar's weak
+spots. Not built yet; the full design is under Biggest gaps. It also gets a boost in the End
+(Firstwitch's idea: ionic winds).
 
 ## Biggest gaps in the renewable lineup
 
@@ -28,9 +29,28 @@ spots). See Biggest gaps.
   so it uses a trickle of piped Water. Small, unsteady output: more with height above sea
   level, needs open air around it (count air blocks in a radius, with a penalty for packing
   them close together), and rain and thunder boost it, which covers solar's night gap.
+  Works better in the End (Firstwitch's idea: ionic winds), the way Nether vents give more
+  than Overworld ones, so it's a reason to build there.
 - **Dedicated grid-scale storage** beyond Heat Battery / Kinetic Battery - a gravity battery
   that hoists a weighted block on surplus power. (Flywheel storage is largely what the Kinetic
   Battery already does.)
+
+## Dimensions
+
+Firstwitch's idea: each dimension's conditions give a renewable source a bonus or a twist,
+instead of new fuels that only come from a portal. Nether Geyser Vents (twice the output)
+already do this.
+
+- **End: ion wind** - the ion wind turbine's End boost, planned with the turbine for 2.4.
+- **End: passive radiation** - something harvested passively in the End, maybe an End-only
+  variant of solar. Vague so far.
+- **Nether heat carried home** - collect heat in the Nether and bring it back to use. Heat
+  Batteries and tanks of Molten Salt already allow this, so it's more of a playstyle to
+  encourage (or make easier) than a new block.
+- Rejected: a "Nether radiator" kept running by an open link to the Nether that boils water
+  (overlaps Nether vents and the Geyser Well, and isn't renewable like the rest), and an FE
+  to SU converter better than the Electric Motor (the motor's cost is linear on purpose, so
+  gearing gives no advantage, and a better one would make power lines less worth building).
 
 ## More uses for FE
 
@@ -66,6 +86,11 @@ Glass have little to feed. The Electric Motor (2.2) gives FE a big job; these co
     reads fine as broken-up clouds overhead.
   - Rejected looks: suction (unrealistic), a Particle Accelerator beam (implausible, and ties
     it to a huge build), solar heating to divert storms (heating makes storms, not clears them).
+  - The model is Firstwitch's (an air blast launch tube, GeckoLib): a weather vane and
+    anemometer on an idle loop, an item tray that opens and closes, and a firing animation of
+    a couple of small puffs and then a full launch. The rocket itself is particles. The gauge
+    needle is its own bone, turned in code each frame like the Geyser Well's needle, so it
+    needs no animation.
 
 ## Geothermal
 

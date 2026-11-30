@@ -20,9 +20,11 @@ hs_err_pid*
 # Common working directory
 run
 run-kubejs
+run-screenshots
 /src/generated/resources/.cache/
 /CLAUDE.md
 /commit.md
 /docs/MODRINTH.md
 /site/
 /docs/VIDEO.md
+/docs/screenshots/

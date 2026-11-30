@@ -71,8 +71,11 @@ public class HeatBatteryBlockEntity extends BlockEntity implements IHaveGoggleIn
         }
 
         int newHeat = Math.max(0, getHeatLevel());
-        if (newHeat != getBlockState().getValue(HeatBatteryBlock.HEAT)) {
-            level.setBlock(worldPosition, getBlockState().setValue(HeatBatteryBlock.HEAT, newHeat), 3);
+        BlockState state = getBlockState();
+        if (newHeat != state.getValue(HeatBatteryBlock.HEAT)
+                || state.getValue(HeatBatteryBlock.HEAT_LEVEL) != HeatBatteryBlock.heatLevelFor(newHeat)) {
+            level.setBlock(worldPosition, state.setValue(HeatBatteryBlock.HEAT, newHeat)
+                    .setValue(HeatBatteryBlock.HEAT_LEVEL, HeatBatteryBlock.heatLevelFor(newHeat)), 3);
         }
 
         if (afterCharge()) changed = true;
