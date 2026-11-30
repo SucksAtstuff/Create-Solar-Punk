@@ -61,17 +61,6 @@ neoForge {
             if (testEvent) systemProperty 'solarpunk.event', testEvent
         }
 
-        // Wiki screenshots: plays the scene scripts in docs/screenshots in a fresh world, saves the
-        // shots to run-screenshots/screenshots/solarpunk and quits. -Pshots=a,b runs only those scenes.
-        screenshots {
-            client()
-            gameDirectory = project.file('run-screenshots')
-            systemProperty 'solarpunk.screenshots', project.file('docs/screenshots').absolutePath
-            def shots = project.findProperty('shots')?.toString()
-            if (shots) systemProperty 'solarpunk.screenshots.only', shots
-            programArguments.addAll '--width', '1920', '--height', '1080'
-        }
-
         server {
             server()
             programArgument '--nogui'
@@ -245,3 +234,6 @@ idea {
         downloadJavadoc = true
     }
 }
+
+// Local-only dev tools that aren't in the repo (git-ignored), applied when present
+if (file('screenshots.gradle').exists()) apply from: 'screenshots.gradle'

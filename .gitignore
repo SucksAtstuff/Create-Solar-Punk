@@ -28,3 +28,5 @@ run-screenshots
 /site/
 /docs/VIDEO.md
 /docs/screenshots/
+/screenshots.gradle
+/src/main/java/net/succ/solar_punk/client/screenshot/
