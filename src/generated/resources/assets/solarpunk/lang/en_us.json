@@ -613,6 +613,7 @@
   "block.solarpunk.yellow_terracotta_rammed_earth_slab": "Yellow Terracotta Rammed Earth Slab",
   "block.solarpunk.yellow_terracotta_rammed_earth_stairs": "Yellow Terracotta Rammed Earth Stairs",
   "block.solarpunk.yellow_terracotta_rammed_earth_wall": "Yellow Terracotta Rammed Earth Wall",
+  "config.jade.plugin_solarpunk.goggle_info": "Machine Info",
   "create.solar_punk.tooltip.accelerator_diameter": "Diameter: ",
   "create.solar_punk.tooltip.accelerator_header": "Particle Accelerator",
   "create.solar_punk.tooltip.accelerator_overstressed": "Overstressed",
@@ -1186,5 +1187,7 @@
   "subtitles.solarpunk.reactor_on_loop": "Fusion Reactor hums",
   "subtitles.solarpunk.solar_heater_shimmer": "Solar Heater shimmers",
   "subtitles.solarpunk.steam_hiss": "Steam hisses",
-  "subtitles.solarpunk.turbine_loop": "Steam Turbine spins"
+  "subtitles.solarpunk.turbine_loop": "Steam Turbine spins",
+  "tag.item.solarpunk.algae_seeds": "Algae Seeds",
+  "tag.item.solarpunk.fermentation_waste": "Fermentation Waste"
 }

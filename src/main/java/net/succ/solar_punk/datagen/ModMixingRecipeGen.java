@@ -65,9 +65,10 @@ public class ModMixingRecipeGen extends MixingRecipeGen {
 
     // Biodiesel: oil and lye make fuel. Wood ash was the old source of lye, so Ash is used
     // up as the catalyst. A way to Biofuel without a Fermentation Vat, but small: 4 Seeds
-    // make 250 mB, where a full-height Vat makes 1000 mB from one Biomass.
+    // make 250 mB, where a full-height Vat makes 1000 mB from one Biomass. Any #c:plantoil
+    // works (Hemp Seed Oil is in it, and so are other mods' seed and plant oils).
     GeneratedRecipe HEMP_SEED_OIL_TO_BIOFUEL = create("hemp_seed_oil_to_biofuel", b -> b
-        .require(ModFluids.HEMP_SEED_OIL_SOURCE.get(), 250)
+        .require(ModFluidTagsProvider.PLANT_OIL, 250)
         .require(ModItems.ASH.get())
         .output(ModFluids.BIOFUEL_SOURCE.get(), 250)
         .requiresHeat(HeatCondition.HEATED));

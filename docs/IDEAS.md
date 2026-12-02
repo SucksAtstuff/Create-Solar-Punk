@@ -5,6 +5,40 @@ with the strongest / most on-theme ideas near the top of each section.
 
 ## Next up: 2.3, Oxygen, Geothermal and Modpack Support
 
+- **Cloud Seeder** (working name; "Cloud Breaker" only covers clearing) - a mid-game cannon
+  that fires seeding rockets into the clouds (real cloud seeding). Rain cuts solar output and
+  would boost the ion wind turbine, so both directions are useful:
+  - **Make rain**: Salt (real hygroscopic seeding) plus Steam.
+  - **Clear rain**: overseed so the clouds rain out early somewhere else (a heavier load, or
+    Biochar/Ash as the particles).
+  - Local, not global, so one player can't change a server's weather: each shot clears or
+    seeds a configurable radius for a set time, tracked like `GreenhouseProtection`. Needs
+    mixins (none in the mod yet): `Level.isRainingAt` server side, rain particles and sound
+    in `LevelRenderer` client side. The sky stays grey since `rainLevel` is global, which
+    reads fine as broken-up clouds overhead.
+  - Rejected looks: suction (unrealistic), a Particle Accelerator beam (implausible, and ties
+    it to a huge build), solar heating to divert storms (heating makes storms, not clears them).
+  - The model is Firstwitch's (an air blast launch tube, GeckoLib): a weather vane and
+    anemometer on an idle loop, an item tray that opens and closes, and a firing animation of
+    a couple of small puffs and then a full launch. The rocket itself is particles. The gauge
+    needle is its own bone, turned in code each frame like the Geyser Well's needle, so it
+    needs no animation.
+- **Solarpunk Village** (working name) - a living counterpart to the Abandoned Village: a rare
+  random structure of a settlement that made it, with working early-tier tech. Built on the
+  same simple-village generator (`SimpleVillageStructure`) with its own folder of house
+  templates and structure JSON; the video set's walkthrough village can be the first draft of
+  the templates.
+  - Only cheap, early tech in it (solar panels, sprinklers, Grow Lamps, crops, lights, maybe a
+    Solar Heater or a small Fermentation Vat), since players can break and keep anything that
+    generates. Big machines stay in the ruins, broken and needing repair.
+  - Villagers: Solar Engineers (and others) living in it. The simple-village generator has no
+    villager support yet, so it needs that (the vanilla solar houses use a `minecraft:bottom`
+    jigsaw).
+  - No wires in the templates (saved wires point at fixed world positions, so they'd break
+    when the village generates elsewhere) unless placement code fixes them up. Tanks
+    generate empty unless their contents are saved in the template.
+  - Rarer than the Abandoned Village, with an exclusion zone around vanilla villages and
+    Abandoned Villages like the Dirt Hut and Abandoned Village have.
 
 ## After that: 2.4, a new generator
 
@@ -71,27 +105,6 @@ Glass have little to feed. The Electric Motor (2.2) gives FE a big job; these co
 - **Stirling dish concentrator** - direct SU/FE from a focused dish, no molten salt loop.
   Overlaps the Solar Heater and tower, so low priority.
 
-## Weather
-
-- **Cloud Seeder** (working name; "Cloud Breaker" only covers clearing) - a mid-game cannon
-  that fires seeding rockets into the clouds (real cloud seeding). Rain cuts solar output and
-  would boost the ion wind turbine, so both directions are useful:
-  - **Make rain**: Salt (real hygroscopic seeding) plus Steam.
-  - **Clear rain**: overseed so the clouds rain out early somewhere else (a heavier load, or
-    Biochar/Ash as the particles).
-  - Local, not global, so one player can't change a server's weather: each shot clears or
-    seeds a configurable radius for a set time, tracked like `GreenhouseProtection`. Needs
-    mixins (none in the mod yet): `Level.isRainingAt` server side, rain particles and sound
-    in `LevelRenderer` client side. The sky stays grey since `rainLevel` is global, which
-    reads fine as broken-up clouds overhead.
-  - Rejected looks: suction (unrealistic), a Particle Accelerator beam (implausible, and ties
-    it to a huge build), solar heating to divert storms (heating makes storms, not clears them).
-  - The model is Firstwitch's (an air blast launch tube, GeckoLib): a weather vane and
-    anemometer on an idle loop, an item tray that opens and closes, and a firing animation of
-    a couple of small puffs and then a full launch. The rocket itself is particles. The gauge
-    needle is its own bone, turned in code each frame like the Geyser Well's needle, so it
-    needs no animation.
-
 ## Geothermal
 
 Vents are meant to be scarce, so ideas here should make a natural vent worth more rather than
@@ -122,6 +135,11 @@ KubeJS recipes and data-driven fuels are in (2.3). What's left:
 - **Pollution sources as a data map** - they're a tag plus a config list now; a data map on
   block entity types would let datapacks and KubeJS set how much each source pollutes, like
   the fuels.
+
+## Mod compat
+
+- **Farmer's Delight Rich Soil** - a Kinetic Sprinkler spraying Rich Fertilizer could slowly
+  turn the dirt it waters into Rich Soil.
 
 ## Particle Accelerator
 

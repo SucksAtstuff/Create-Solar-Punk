@@ -37,8 +37,16 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(itemTag("c", "bio_fuels"), new GasifierFuel(200, 1), false)
                 .add(ModItems.BIOMASS_PELLET.get().builtInRegistryHolder(), new GasifierFuel(400, 2), false);
 
-        // 50 mB every 2 seconds
+        // 50 mB every 2 seconds. Other mods' bio fuels go in through the shared c: tags (Crafts &
+        // Additions' Bioethanol is in #c:biofuel; Immersive Engineering and Create Diesel
+        // Generators fill #c:biodiesel, #c:ethanol and #c:plantoil): refined fuels burn like
+        // Biofuel, ethanol a little shorter, and raw plant oil (Hemp Seed Oil too) half as long,
+        // so mixing it into Biofuel stays worth it. Fossil diesel and gasoline stay out.
         builder(ModDataMaps.ENGINE_FUELS)
+                .add(ModFluidTagsProvider.BIODIESEL, new EngineFuel(800), false)
+                .add(ModFluidTagsProvider.BIOFUEL, new EngineFuel(800), false)
+                .add(ModFluidTagsProvider.ETHANOL, new EngineFuel(600), false)
+                .add(ModFluidTagsProvider.PLANT_OIL, new EngineFuel(400), false)
                 .add(ModFluids.BIOFUEL_SOURCE.get().builtInRegistryHolder(), new EngineFuel(800), false);
 
         builder(ModDataMaps.HEAT_BATTERY_FLUIDS)

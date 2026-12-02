@@ -18,6 +18,7 @@ import net.minecraft.core.Direction;
 import net.neoforged.bus.api.IEventBus;
 import net.succ.solar_punk.datamap.ModDataMaps;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -33,6 +34,8 @@ import net.succ.solar_punk.block.entity.custom.FermentationVatBlockEntity;
 import net.succ.solar_punk.block.entity.custom.BioreactorBlockEntity;
 import net.succ.solar_punk.block.entity.custom.HeatBatteryBlockEntity;
 import net.succ.solar_punk.block.entity.custom.TurbineRotorBlockEntity;
+import net.succ.solar_punk.compat.computercraft.ComputerCraftCompat;
+import net.succ.solar_punk.compat.mekanism.MekanismCompat;
 import net.succ.solar_punk.datagen.DataGenerators;
 import net.succ.solar_punk.display.ModDisplaySources;
 import net.succ.solar_punk.fluid.ModFluidTypes;
@@ -97,6 +100,11 @@ public class SolarPunk {
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        // Optional mods: these classes are compiled against their APIs, so only touch them
+        // (not even a static field) when the mod is present
+        if (ModList.get().isLoaded("mekanism")) MekanismCompat.register(event);
+        if (ModList.get().isLoaded("computercraft")) ComputerCraftCompat.register(event);
+
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 ModBlockEntities.SOLAR_HEATER.get(),

@@ -37,6 +37,19 @@
 
 - Point a Display Link at a Wire Connector to show how much power is going through it, turning any connector into a power meter.
 
+### Mod Compat
+
+- **Mekanism** - Mekanism's tubes connect to the Electrolyzer and Fuel Cells, so its Hydrogen and Oxygen work with ours. Put a tube in pull mode to take gas out of an Electrolyzer.
+- **CC: Tweaked** - computers can read the Steam Turbine, Fusion Reactor, Solar Power Tower and both batteries: whether they're built, status, efficiency, rates and tank levels.
+- **Jade** - looking at a machine without Goggles shows the same info the Goggles would.
+- **EMI** - Solarpunk's recipe pages now show up in EMI directly.
+- **Biofuel Engine** - also runs on other mods' bio fuels: Bioethanol, Ethanol and Biodiesel, and plant oils (Seed Oil, Plant Oil, Hemp Seed Oil) at half the burn time.
+- **Biofuel** can be mixed from any mod's plant oil, not just Hemp Seed Oil.
+- **Farmer's Delight** - Straw mills and crushes into Biomass, Biochar and Biomass make Organic Compost, and Organic Compost mixes with Water into Rich Fertilizer.
+- **Immersive Engineering** - Hemp Seeds squeeze into Plant Oil, Hemp Stalks ferment into Ethanol, and Hemp Fiber works in its Hemp Fabric. Its Diesel Generator, Coke Oven and Blast Furnaces count as pollution sources, once per machine and only while running.
+- **Create: TFMG** - its engines and Flarestack count as pollution sources.
+- Engines from other mods (Create Diesel Generators, TFMG) only pollute while they're running.
+
 ### Custom Recipes and Fuels
 
 - **KubeJS support** - write Solarpunk recipes in scripts like Create's: `event.recipes.solarpunk.fermenting(...)`, `.crystallizing(...)`, `.solar_heating(...)`, `.evaporating(...)` and `.particle_accelerator(...)`, with builder calls like `.processingTime(200)`.
@@ -59,7 +72,7 @@
 
 ## Fixes
 - Geyser Vents no longer generate on top of spikes, spires and peaks, only on fairly level ground.
-- Heat Batteries now heat a Basin too, not just a boiler: a charged one counts as heated or superheated for mixing and compacting, like a Blaze Burner.
+- **Heat Batteries now heat Basins**, as they always should have. They only worked under a boiler; now a charged one counts as heated (or superheated, once a quarter full) for mixing and compacting, like a Blaze Burner, so Molten Salt can run your heated recipes.
 
 # 2.2.1-1.21.1
 

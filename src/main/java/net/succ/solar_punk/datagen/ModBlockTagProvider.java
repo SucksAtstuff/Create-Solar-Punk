@@ -197,6 +197,14 @@ public class ModBlockTagProvider extends AddonBlockTagsProvider {
                 .addOptional(ResourceLocation.fromNamespaceAndPath("createdieselgenerators", "diesel_engine"))
                 .addOptional(ResourceLocation.fromNamespaceAndPath("createdieselgenerators", "large_diesel_engine"))
                 .addOptional(ResourceLocation.fromNamespaceAndPath("createdieselgenerators", "huge_diesel_engine"));
+        // Create: TFMG engines (while generating) and the Flarestack (while lit). Its Firebox,
+        // Coke Oven and Blast Stove have no running state to read, so they'd pollute while idle.
+        for (String id : List.of("regular_engine", "radial_engine", "turbine_engine", "large_engine",
+                "simple_large_engine", "flarestack"))
+            pollutionSources.addOptional(ResourceLocation.fromNamespaceAndPath("tfmg", id));
+        // Immersive Engineering, counted once per multiblock (IEMultiblocks)
+        for (String id : List.of("diesel_generator", "coke_oven", "blast_furnace", "advanced_blast_furnace"))
+            pollutionSources.addOptional(ResourceLocation.fromNamespaceAndPath("immersiveengineering", id));
         // Create Aeronautics portable engines, one per dye colour
         for (DyeColor colour : DyeColor.values())
             pollutionSources.addOptional(ResourceLocation.fromNamespaceAndPath("simulated", colour.getName() + "_portable_engine"));

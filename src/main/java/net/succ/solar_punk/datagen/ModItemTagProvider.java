@@ -34,6 +34,8 @@ public class ModItemTagProvider extends ItemTagsProvider {
     private static final TagKey<Item> BUCKETS_STEAM = itemTag("c", "buckets/steam");
     private static final TagKey<Item> SEEDS_HEMP = itemTag("c", "seeds/hemp");
     private static final TagKey<Item> CROPS_HEMP = itemTag("c", "crops/hemp");
+    // Immersive Engineering's hemp fiber tag (its Hemp Fabric recipe uses it)
+    private static final TagKey<Item> FIBER_HEMP = itemTag("c", "fiber_hemp");
 
     public ModItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
                               CompletableFuture<TagLookup<Block>> blockTagProvider,
@@ -93,6 +95,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
         // would clash with the Stalks' own Fiber recipes.
         tag(Tags.Items.SEEDS).add(ModItems.HEMP_SEEDS.get());
         tag(SEEDS_HEMP).add(ModItems.HEMP_SEEDS.get());
+        tag(FIBER_HEMP).add(ModItems.HEMP_FIBER.get());
         tag(CROPS_HEMP).add(ModItems.HEMP_STALK.get());
 
         // Biomass: biofuel feedstock

@@ -29,6 +29,46 @@
       "required": false
     },
     {
+      "id": "tfmg:regular_engine",
+      "required": false
+    },
+    {
+      "id": "tfmg:radial_engine",
+      "required": false
+    },
+    {
+      "id": "tfmg:turbine_engine",
+      "required": false
+    },
+    {
+      "id": "tfmg:large_engine",
+      "required": false
+    },
+    {
+      "id": "tfmg:simple_large_engine",
+      "required": false
+    },
+    {
+      "id": "tfmg:flarestack",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:diesel_generator",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:coke_oven",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:blast_furnace",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:advanced_blast_furnace",
+      "required": false
+    },
+    {
       "id": "simulated:white_portable_engine",
       "required": false
     },

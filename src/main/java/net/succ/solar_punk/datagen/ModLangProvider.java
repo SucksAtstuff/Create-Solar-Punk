@@ -21,6 +21,13 @@ public class ModLangProvider extends AddonLangProvider {
     protected void addTranslations() {
         add("itemGroup.solar_punk", "Create: Solarpunk");
         add("itemGroup.solar_punk.building_blocks", "Create: Solarpunk Building Blocks");
+        // Tag names, shown by EMI (and JEI) wherever a recipe takes any item in the tag
+        add("tag.item.solarpunk.algae_seeds", "Algae Seeds");
+        add("tag.item.solarpunk.fermentation_waste", "Fermentation Waste");
+
+        // Jade's config screen entry for SolarPunkJadePlugin
+        add("config.jade.plugin_solarpunk.goggle_info", "Machine Info");
+
         jei("category.solar_heating", "Solar Heating");
         jei("chance", "%s%% chance");
         jei("category.solar_power_tower", "Solar Power Tower");

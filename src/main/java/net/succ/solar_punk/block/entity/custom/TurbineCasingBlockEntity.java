@@ -22,23 +22,30 @@ public class TurbineCasingBlockEntity extends BlockEntity {
 
     @Nullable
     public IFluidHandler getFluidHandler() {
+        TurbineRotorBlockEntity master = findMaster();
+        return master == null ? null : master.combinedFluidHandler;
+    }
+
+    /** The master rotor of the turbine this casing belongs to, or null. */
+    @Nullable
+    public TurbineRotorBlockEntity findMaster() {
         if (level == null) return null;
         // The casing doesn't know which axis its turbine was built along, so try all three.
-        IFluidHandler handler = searchForMaster(RADIAL_REACH, AXIAL_REACH, RADIAL_REACH);  // standing (Y)
-        if (handler != null) return handler;
-        handler = searchForMaster(AXIAL_REACH, RADIAL_REACH, RADIAL_REACH);                // on its side (X)
-        if (handler != null) return handler;
-        return searchForMaster(RADIAL_REACH, RADIAL_REACH, AXIAL_REACH);                   // on its side (Z)
+        TurbineRotorBlockEntity master = searchForMaster(RADIAL_REACH, AXIAL_REACH, RADIAL_REACH);  // standing (Y)
+        if (master != null) return master;
+        master = searchForMaster(AXIAL_REACH, RADIAL_REACH, RADIAL_REACH);                          // on its side (X)
+        if (master != null) return master;
+        return searchForMaster(RADIAL_REACH, RADIAL_REACH, AXIAL_REACH);                            // on its side (Z)
     }
 
     @Nullable
-    private IFluidHandler searchForMaster(int rangeX, int rangeY, int rangeZ) {
+    private TurbineRotorBlockEntity searchForMaster(int rangeX, int rangeY, int rangeZ) {
         for (int dx = -rangeX; dx <= rangeX; dx++)
             for (int dy = -rangeY; dy <= rangeY; dy++)
                 for (int dz = -rangeZ; dz <= rangeZ; dz++) {
                     BlockEntity be = level.getBlockEntity(worldPosition.offset(dx, dy, dz));
                     if (be instanceof TurbineRotorBlockEntity rotor && rotor.isMaster)
-                        return rotor.combinedFluidHandler;
+                        return rotor;
                 }
         return null;
     }

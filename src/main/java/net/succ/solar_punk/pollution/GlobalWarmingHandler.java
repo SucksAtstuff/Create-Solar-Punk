@@ -1,5 +1,6 @@
 package net.succ.solar_punk.pollution;
 
+import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
@@ -16,8 +17,10 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -29,6 +32,7 @@ import net.succ.solar_punk.Config;
 import net.succ.solar_punk.ModTags;
 import net.succ.solar_punk.block.ModBlocks;
 import net.succ.solar_punk.block.custom.TrellisBlock;
+import net.succ.solar_punk.compat.immersiveengineering.IEMultiblocks;
 import net.succ.offbyonelib.compat.sable.SableCompat;
 import org.jetbrains.annotations.Nullable;
 
@@ -84,12 +88,32 @@ public class GlobalWarmingHandler {
     public static int sourcePollution(BlockState state, Set<Block> autoSources) {
         boolean inTag = state.is(ModTags.Blocks.POLLUTION_SOURCES);
         if (!inTag && !autoSources.contains(state.getBlock())) return -1;
-        if (state.hasProperty(BlockStateProperties.LIT) && !state.getValue(BlockStateProperties.LIT)) return -1;
+        if (state.hasProperty(BlockStateProperties.LIT)) {
+            if (!state.getValue(BlockStateProperties.LIT)) return -1;
+        } else if (state.getBlock().getStateDefinition().getProperty("active") instanceof BooleanProperty active
+                && !state.getValue(active)) {
+            // Machines that call it "active" instead (Immersive Engineering's Coke Oven and Blast Furnaces)
+            return -1;
+        }
 
         String blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
         if (Config.pollutionBlacklist.contains(blockId)) return -1;
         return inTag ? Config.perBlockPollution.getOrDefault(blockId, Config.pollutionPerSource)
                      : Config.autoDetectPollution;
+    }
+
+    /**
+     * Whether a source that {@link #sourcePollution} counted is really idle, which only its block
+     * entity shows: a kinetic generator with no lit or active state (Create Diesel Generators and
+     * TFMG engines) that isn't generating, or an Immersive Engineering multiblock part other than
+     * the running master.
+     */
+    private static boolean isIdle(BlockState state, BlockEntity be) {
+        if (be instanceof GeneratingKineticBlockEntity generator && !state.hasProperty(BlockStateProperties.LIT)
+                && !(state.getBlock().getStateDefinition().getProperty("active") instanceof BooleanProperty)
+                && generator.getGeneratedSpeed() == 0)
+            return true;
+        return IEMultiblocks.LOADED && IEMultiblocks.ignore(be);
     }
 
     /**
@@ -155,9 +179,11 @@ public class GlobalWarmingHandler {
                     LevelChunk chunk = level.getChunkSource().getChunkNow(cp.x, cp.z);
                     if (chunk == null) continue;
 
-                    for (BlockPos pos : chunk.getBlockEntities().keySet()) {
+                    for (Map.Entry<BlockPos, BlockEntity> entry : chunk.getBlockEntities().entrySet()) {
+                        BlockPos pos = entry.getKey();
                         int amount = sourcePollution(level.getBlockState(pos), autoSources);
                         if (amount < 0) continue;
+                        if (isIdle(level.getBlockState(pos), entry.getValue())) continue;
 
                         level.sendParticles(
                             ParticleTypes.LARGE_SMOKE,

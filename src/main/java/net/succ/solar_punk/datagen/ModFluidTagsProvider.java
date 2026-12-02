@@ -21,7 +21,7 @@ public class ModFluidTagsProvider extends FluidTagsProvider {
             TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "molten_salt"));
     private static final TagKey<Fluid> MOLTEN =
             TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "molten"));
-    private static final TagKey<Fluid> BIOFUEL =
+    public static final TagKey<Fluid> BIOFUEL =
             TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "biofuel"));
     private static final TagKey<Fluid> FERTILIZER =
             TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "fertilizer"));
@@ -31,6 +31,15 @@ public class ModFluidTagsProvider extends FluidTagsProvider {
             TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "hemp_seed_oil"));
     private static final TagKey<Fluid> BRINE =
             TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "brine"));
+    // Shared fuel tags, used by Crafts & Additions, Immersive Engineering and Create Diesel
+    // Generators. Hemp Seed Oil is a plant oil; ethanol and biodiesel are declared (empty) so
+    // the Biofuel Engine's data map entries for them always resolve.
+    public static final TagKey<Fluid> PLANT_OIL =
+            TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "plantoil"));
+    public static final TagKey<Fluid> ETHANOL =
+            TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "ethanol"));
+    public static final TagKey<Fluid> BIODIESEL =
+            TagKey.create(Registries.FLUID, ResourceLocation.fromNamespaceAndPath("c", "biodiesel"));
     // Northstar's Oxygen Sealer and Oxygen Filler take anything in #northstar:breathable, which
     // includes #c:oxygen, so our Oxygen works as life support there
     private static final TagKey<Fluid> OXYGEN =
@@ -75,6 +84,10 @@ public class ModFluidTagsProvider extends FluidTagsProvider {
         tag(HEMP_SEED_OIL)
                 .add(ModFluids.HEMP_SEED_OIL_SOURCE.get())
                 .add(ModFluids.HEMP_SEED_OIL_FLOWING.get());
+
+        tag(PLANT_OIL).addTag(HEMP_SEED_OIL);
+        tag(ETHANOL);
+        tag(BIODIESEL);
 
         tag(BRINE)
                 .add(ModFluids.GEOTHERMAL_BRINE_SOURCE.get())

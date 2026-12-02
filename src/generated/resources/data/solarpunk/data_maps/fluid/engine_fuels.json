@@ -1,5 +1,17 @@
 {
   "values": {
+    "#c:biodiesel": {
+      "ticks_per_bucket": 800
+    },
+    "#c:biofuel": {
+      "ticks_per_bucket": 800
+    },
+    "#c:ethanol": {
+      "ticks_per_bucket": 600
+    },
+    "#c:plantoil": {
+      "ticks_per_bucket": 400
+    },
     "solarpunk:biofuel": {
       "ticks_per_bucket": 800
     }

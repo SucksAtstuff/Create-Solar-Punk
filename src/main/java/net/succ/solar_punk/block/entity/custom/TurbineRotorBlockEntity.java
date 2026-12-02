@@ -170,7 +170,15 @@ public class TurbineRotorBlockEntity extends GeneratingKineticBlockEntity
     // GeneratingKineticBlockEntity
     // -------------------------------------------------------------------------
 
-    private boolean condensateFull() {
+    public float getBladeEfficiency() { return bladeEfficiency; }
+
+    /** The stress capacity it last gave the network, in SU (Create multiplies capacity by speed). */
+    public float getStressCapacity() { return lastCapacityProvided * Math.abs(getGeneratedSpeed()); }
+
+    /** Steam in this tick as a share of what the blades could use, 0 to 1. */
+    public float getSteamSupply() { return steamSupply; }
+
+    public boolean condensateFull() {
         return condensateTank.getFluidAmount() >= condensateTank.getCapacity();
     }
 
@@ -524,7 +532,10 @@ public class TurbineRotorBlockEntity extends GeneratingKineticBlockEntity
     // Goggle tooltip
     // -------------------------------------------------------------------------
 
-    private TurbineRotorBlockEntity findMaster() {
+    /** The master rotor: this one, or the one nearest the floor below it. Null if there is none. */
+    @Nullable
+    public TurbineRotorBlockEntity findMaster() {
+        if (isMaster) return this;
         if (level == null) return null;
         if (!(getBlockState().getBlock() instanceof TurbineRotorBlock)) return null;
         Direction.Axis axis = getBlockState().getValue(TurbineRotorBlock.AXIS);

@@ -6,9 +6,9 @@
       "item": "solarpunk:ash"
     },
     {
-      "type": "neoforge:single",
+      "type": "neoforge:tag",
       "amount": 250,
-      "fluid": "solarpunk:hemp_seed_oil"
+      "tag": "c:plantoil"
     }
   ],
   "results": [
